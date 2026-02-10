@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT-Academy | Kursy Informatyczne</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <style>
+        .course-card:hover { transform: translateY(-5px); transition: 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-900 text-white font-sans">
+
+    <header class="p-6 bg-slate-800 shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-400">IT_Academy_</h1>
+            <nav class="hidden md:block space-x-6">
+                <a href="#" class="hover:text-blue-400">Kursy</a>
+                <a href="#" class="hover:text-blue-400">O nas</a>
+                <a href="#orders" class="bg-blue-600 px-4 py-2 rounded shadow">Moje Zamówienia</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="py-16 text-center px-4">
+        <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Zostań ekspertem IT</h2>
+        <p class="text-slate-400 max-w-2xl mx-auto">Wybierz jeden z naszych profesjonalnych kursów i zacznij karierę w technologii.</p>
+    </section>
+
+    <section class="container mx-auto px-4 pb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="course-card bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                <div class="text-blue-500 text-4xl mb-4">🌐</div>
+                <h3 class="text-xl font-bold mb-2">Frontend Developer</h3>
+                <p class="text-slate-400 text-sm mb-4">HTML, CSS, React i Tailwind.</p>
+                <button onclick="buyCourse('Frontend Developer')" class="w-full bg-blue-600 hover:bg-blue-500 py-2 rounded-lg font-bold">Kup kurs</button>
+            </div>
+            <div class="course-card bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                <div class="text-green-500 text-4xl mb-4">🐍</div>
+                <h3 class="text-xl font-bold mb-2">Python Data Science</h3>
+                <p class="text-slate-400 text-sm mb-4">Analiza danych i AI.</p>
+                <button onclick="buyCourse('Python Data Science')" class="w-full bg-blue-600 hover:bg-blue-500 py-2 rounded-lg font-bold">Kup kurs</button>
+            </div>
+            <div class="course-card bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                <div class="text-red-500 text-4xl mb-4">🛡️</div>
+                <h3 class="text-xl font-bold mb-2">Cybersecurity</h3>
+                <p class="text-slate-400 text-sm mb-4">Ochrona sieci i pentesting.</p>
+                <button onclick="buyCourse('Cybersecurity')" class="w-full bg-blue-600 hover:bg-blue-500 py-2 rounded-lg font-bold">Kup kurs</button>
+            </div>
+            <div class="course-card bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                <div class="text-yellow-500 text-4xl mb-4">☁️</div>
+                <h3 class="text-xl font-bold mb-2">Cloud Architect</h3>
+                <p class="text-slate-400 text-sm mb-4">AWS, Azure i konteneryzacja.</p>
+                <button onclick="buyCourse('Cloud Architect')" class="w-full bg-blue-600 hover:bg-blue-500 py-2 rounded-lg font-bold">Kup kurs</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="orders" class="bg-slate-950 py-12 px-4">
+        <div class="container mx-auto max-w-2xl">
+            <h2 class="text-2xl font-bold mb-6 flex justify-between">
+                Twoje zamówienia (Baza Live)
+                <button onclick="fetchOrders()" class="text-sm text-blue-400">Odśwież ↻</button>
+            </h2>
+            <div id="orderList" class="space-y-4">
+                <p class="text-slate-500 italic">Ładowanie historii z bazy danych...</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>

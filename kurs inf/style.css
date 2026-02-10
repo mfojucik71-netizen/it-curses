@@ -1,0 +1,74 @@
+/* Podstawowe resetowanie i kolory */
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --accent-blue: #38bdf8;
+    --accent-green: #22c55e;
+    --text-main: #f8fafc;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Responsywny Grid dla kursów */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* Styl Karty Kursu */
+.course-card {
+    background: var(--card-bg);
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-blue);
+    box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.3);
+}
+
+.course-card h3 {
+    margin: 15px 0;
+    font-size: 1.25rem;
+}
+
+/* Przycisk kupna */
+.buy-button {
+    background-color: var(--accent-blue);
+    color: var(--bg-dark);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.buy-button:hover {
+    background-color: #7dd3fc;
+}
+
+/* Responsywność dla urządzeń mobilnych */
+@media (max-width: 640px) {
+    h1 { font-size: 1.5rem; }
+    .course-grid { grid-template-columns: 1fr; }
+}
